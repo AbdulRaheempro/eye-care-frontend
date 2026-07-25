@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+/* ===== DESIGN SYSTEM VARIABLES ===== */
+:root {
+  --primary: 199 89% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 173 80% 40%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 239 84% 67%;
+  --accent-foreground: 0 0% 100%;
+
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 199 89% 48%;
+  --radius: 0.75rem;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+}
+
+.dark {
+  --background: 222 47% 5%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 8%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 8%;
+  --popover-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 199 89% 48%;
+}
+
+/* ===== BASE STYLES ===== */
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== RTL SUPPORT FOR URDU ===== */
+[dir="rtl"] {
+  font-family: 'Noto Nastaliq Urdu', 'Inter', system-ui, sans-serif;
+}
+
+[dir="rtl"] .sidebar-nav {
+  direction: rtl;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* ===== GLASSMORPHISM UTILITIES ===== */
+.glass {
+  background: hsl(var(--card) / 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid hsl(var(--border) / 0.3);
+}
+
+.glass-strong {
+  background: hsl(var(--card) / 0.8);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid hsl(var(--border) / 0.4);
+}
+
+.glass-light {
+  background: hsl(var(--card) / 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--border) / 0.2);
+}
+
+.dark .glass {
+  background: hsl(222 47% 8% / 0.6);
+  border: 1px solid hsl(217 33% 30% / 0.2);
+}
+
+.dark .glass-strong {
+  background: hsl(222 47% 8% / 0.8);
+  border: 1px solid hsl(217 33% 30% / 0.3);
+}
+
+.dark .glass-light {
+  background: hsl(222 47% 8% / 0.3);
+  border: 1px solid hsl(217 33% 30% / 0.15);
+}
+
+/* ===== GRADIENT BACKGROUNDS ===== */
+.gradient-primary {
+  background: linear-gradient(135deg, hsl(199 89% 48%), hsl(173 80% 40%));
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, hsl(239 84% 67%), hsl(199 89% 48%));
+}
+
+.gradient-warm {
+  background: linear-gradient(135deg, hsl(199 89% 48%), hsl(239 84% 67%), hsl(173 80% 40%));
+}
+
+.gradient-mesh {
+  background:
+    radial-gradient(at 20% 20%, hsl(199 89% 48% / 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, hsl(239 84% 67% / 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, hsl(173 80% 40% / 0.15) 0px, transparent 50%);
+}
+
+.gradient-mesh-dark {
+  background:
+    radial-gradient(at 20% 20%, hsl(199 89% 48% / 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, hsl(239 84% 67% / 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, hsl(173 80% 40% / 0.08) 0px, transparent 50%);
+}
+
+/* ===== ANIMATED GRADIENT ===== */
+.animated-gradient {
+  background: linear-gradient(
+    -45deg,
+    hsl(199 89% 48%),
+    hsl(239 84% 67%),
+    hsl(173 80% 40%),
+    hsl(199 89% 48%)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== FLOATING ANIMATION ===== */
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ===== PULSE GLOW ===== */
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px hsl(199 89% 48% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(199 89% 48% / 0.6); }
+}
+
+/* ===== SHIMMER ===== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(0 0% 100% / 0.1),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  100% { left: 100%; }
+}
+
+/* ===== SCAN LINE ===== */
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(199 89% 48%), transparent);
+  animation: scanLine 2s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* ===== TYPING INDICATOR ===== */
+.typing-dot {
+  animation: typingDot 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ===== PROGRESS RING ===== */
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s ease-in-out;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ===== CARD HOVER EFFECTS ===== */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px hsl(199 89% 48% / 0.15);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 20px 40px -12px hsl(199 89% 48% / 0.1);
+}
+
+/* ===== BUTTON GLOW ===== */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, hsl(199 89% 48%), hsl(239 84% 67%), hsl(173 80% 40%));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-glow:hover::before {
+  opacity: 1;
+}
+
+/* ===== STAT COUNTER ===== */
+@property --num {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+/* ===== EYE ANIMATION ===== */
+.eye-iris {
+  animation: eyeMove 4s ease-in-out infinite;
+}
+
+@keyframes eyeMove {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -2px); }
+  50% { transform: translate(-2px, 1px); }
+  75% { transform: translate(1px, 3px); }
+}
+
+/* ===== GRID PATTERN ===== */
+.grid-pattern {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===== DOT PATTERN ===== */
+.dot-pattern {
+  background-image: radial-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ===== TAILWIND V4 THEME ===== */
+@theme {
+  --color-primary: #0EA5E9;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #14B8A6;
+  --color-secondary-foreground: #FFFFFF;
+  --color-accent: #6366F1;
+  --color-accent-foreground: #FFFFFF;
+  --color-destructive: #EF4444;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-dark-bg: #0B1120;
+  --color-dark-card: #111827;
+  --color-dark-border: #1E293B;
+}
